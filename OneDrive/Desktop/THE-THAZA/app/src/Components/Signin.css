@@ -1,0 +1,97 @@
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+/* PAGE BACKGROUND & CENTERING */
+
+body {
+    background: #f4fdf7;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    /* vertical center */
+    justify-content: center;
+    /* horizontal center */
+    padding: 20px;
+    /* mobile spacing */
+}
+
+
+/* FORM CONTAINER */
+
+form {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 128, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* HEADING */
+
+form h2 {
+    text-align: center;
+    color: #1b7f4b;
+    margin-bottom: 25px;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+
+/* INPUTS */
+
+form input {
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    border: 1.5px solid #cce8d9;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #1b7f4b;
+    box-shadow: 0 0 0 2px rgba(27, 127, 75, 0.2);
+}
+
+
+/* BUTTON */
+
+form button {
+    background: #1b7f4b;
+    color: #ffffff;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+form button:hover {
+    background: #14643a;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    form {
+        padding: 20px;
+    }
+    form h2 {
+        font-size: 22px;
+    }
+}

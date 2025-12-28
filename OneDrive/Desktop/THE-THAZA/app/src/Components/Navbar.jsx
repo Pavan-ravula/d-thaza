@@ -1,0 +1,93 @@
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import "./Navbar.css";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+// import { useNavigate } from "react-router-dom";
+import {
+  faLayerGroup,
+  faArrowRightToBracket,
+  faRightFromBracket,
+  faUserPlus
+} from "@fortawesome/free-solid-svg-icons";
+import AuthModal from "./Authmodel";
+
+const Navbar = ({ oncategoriesclick }) => {
+  const [showAuth, setShowAuth] = useState(false);
+  const [authType, setAuthType] = useState("signup");
+  const navigate=useNavigate()
+
+  const isSignedUp = localStorage.getItem("userSignedUp");
+  const token = localStorage.getItem("token");
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    alert("Logged out successfully");
+  };
+
+  return (
+    <>
+      <nav className="custom-navbar">
+        <div className="nav-left" onClick={navigate('/')}>
+          <img
+            src="./WhatsApp Image 2025-12-20 at 11.08.36 AM.jpeg"
+            alt=""
+            className="logo"
+          />
+        </div>
+
+        <div className="nav-right">
+          <div className="nav-item" onClick={oncategoriesclick}>
+            <FontAwesomeIcon icon={faLayerGroup} />
+            <span className="nav-text">Categories</span>
+          </div>
+
+          {/* 🔹 NEW USER → SIGNUP */}
+          {!isSignedUp && !token && (
+            <div
+              className="nav-item"
+              onClick={() => {
+                setAuthType("signup");
+                setShowAuth(true);
+              }}
+            >
+              <FontAwesomeIcon icon={faUserPlus} />
+              <span className="nav-text">Signup</span>
+            </div>
+          )}
+
+          {/* 🔹 SIGNED UP BUT NOT LOGGED IN → SIGNIN */}
+          {isSignedUp && !token && (
+            <div
+              className="nav-item"
+              onClick={() => {
+                setAuthType("signin");
+                setShowAuth(true);
+              }}
+            >
+              <FontAwesomeIcon icon={faArrowRightToBracket} />
+              <span className="nav-text">Signin</span>
+            </div>
+          )}
+
+          {/* 🔹 LOGGED IN → LOGOUT */}
+          {token && (
+            <div className="nav-item" onClick={handleLogout}>
+              <FontAwesomeIcon icon={faRightFromBracket} />
+              <span className="nav-text">Logout</span>
+            </div>
+          )}
+        </div>
+      </nav>
+
+      {showAuth && (
+        <AuthModal
+          type={authType}
+          onClose={() => setShowAuth(false)}
+          switchType={(type) => setAuthType(type)}
+        />
+      )}
+    </>
+  );
+};
+
+export default Navbar;

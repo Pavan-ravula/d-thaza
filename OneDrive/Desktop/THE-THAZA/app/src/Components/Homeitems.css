@@ -1,0 +1,106 @@
+/* =========================
+   HOME ITEMS SECTION
+========================= */
+
+.home-items {
+    width: 100%;
+    padding: 50px 6%;
+    background: #ffffff;
+}
+
+
+/* =========================
+   SECTION TITLE
+========================= */
+
+.home-items h2 {
+    font-size: 26px;
+    font-weight: 600;
+    color: #1b7f4b;
+    margin-bottom: 30px;
+}
+
+
+/* =========================
+   GRID CONTAINER
+========================= */
+
+.cart-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.cart-items {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f7fdfb;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+
+/* =========================
+   IMAGE
+========================= */
+
+.cart-items img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+
+/* =========================
+   HOVER EFFECT (DESKTOP)
+========================= */
+
+@media (hover: hover) {
+    .cart-items:hover img {
+        transform: scale(1.07);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+    }
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 768px) {
+    .home-items {
+        padding: 40px 5%;
+    }
+    .home-items h2 {
+        font-size: 22px;
+    }
+    .cart-items img {
+        height: 200px;
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+    .home-items {
+        padding: 35px 5%;
+    }
+    .home-items h2 {
+        font-size: 20px;
+        text-align: center;
+    }
+    .cart-items img {
+        height: 180px;
+    }
+}

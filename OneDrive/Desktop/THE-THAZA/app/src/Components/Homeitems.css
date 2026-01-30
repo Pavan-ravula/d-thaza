@@ -4,8 +4,10 @@
 
 .home-items {
     width: 100%;
-    padding: 50px 6%;
+    padding: 60px 8%;
+    /* ⬅ LEFT & RIGHT MARGIN ADDED */
     background: #ffffff;
+    text-align: center;
 }
 
 
@@ -14,10 +16,10 @@
 ========================= */
 
 .home-items h2 {
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 600;
     color: #1b7f4b;
-    margin-bottom: 30px;
+    margin-bottom: 45px;
 }
 
 
@@ -27,80 +29,87 @@
 
 .cart-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    /* ⬅ REDUCED GAP */
+    justify-items: center;
 }
 
 
 /* =========================
-   CARD
+   CARD ITEM
 ========================= */
 
 .cart-items {
-    width: 100%;
-    border-radius: 14px;
-    overflow: hidden;
-    background: #f7fdfb;
     cursor: pointer;
-    transition: transform 0.3s ease;
 }
 
 
 /* =========================
-   IMAGE
+   IMAGE (ROUND & BIG)
 ========================= */
 
 .cart-items img {
-    width: 100%;
-    height: 220px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
     object-fit: cover;
     display: block;
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border: 10px solid #1b7f4b;
+    background: #f8faf9;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 
 /* =========================
-   HOVER EFFECT (DESKTOP)
+   HOVER EFFECT
 ========================= */
 
 @media (hover: hover) {
     .cart-items:hover img {
         transform: scale(1.07);
-        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
     }
 }
 
 
 /* =========================
-   TABLET
+   TABLET VIEW
 ========================= */
 
-@media (max-width: 768px) {
-    .home-items {
-        padding: 40px 5%;
-    }
-    .home-items h2 {
-        font-size: 22px;
+@media (max-width: 1024px) {
+    .cart-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
     }
     .cart-items img {
-        height: 200px;
+        width: 220px;
+        height: 220px;
+    }
+    .home-items h2 {
+        font-size: 24px;
     }
 }
 
 
 /* =========================
-   MOBILE
+   MOBILE VIEW
 ========================= */
 
 @media (max-width: 480px) {
     .home-items {
-        padding: 35px 5%;
+        padding: 50px 6%;
+        /* ⬅ ADJUSTED FOR MOBILE */
+    }
+    .cart-container {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 25px;
+    }
+    .cart-items img {
+        width: 250px;
+        height: 250px;
     }
     .home-items h2 {
         font-size: 20px;
-        text-align: center;
-    }
-    .cart-items img {
-        height: 180px;
     }
 }

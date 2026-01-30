@@ -8,9 +8,9 @@ import "./Signup.css";
 const Signup=()=>{
     const [formdata,setformdata]=useState({
         name:"",
-        email:"",
-        phone:"",
-        password:""
+       
+        phone:""
+       
     });
     const navigate=useNavigate();
 
@@ -38,24 +38,14 @@ const Signup=()=>{
             placeholder="name"
             onChange={handleChange}
             required />
-            <input
-            type="email"
-            name="email"
-            placeholder="email"
-            onChange={handleChange}
-            required />
+            
             <input
             type="text"
             name="phone"
             placeholder="phone"
             onChange={handleChange}
             required />
-            <input
-            type="password"
-            name="password"
-            placeholder="password"
-            onChange={handleChange}
-            required />
+            
             <button type="submit">signup</button>
         </form>
     )
